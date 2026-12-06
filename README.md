@@ -1,7 +1,7 @@
 
 # Offset Guitar Co. Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/GCmsbv9t67g/0.jpg)](https://www.youtube.com/watch?v=GCmsbv9t67g)
 
 **Author:** Joshua Antonio Reddish
 
