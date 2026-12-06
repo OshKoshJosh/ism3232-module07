@@ -77,3 +77,25 @@ def test_reject_address_change(tmp_path):
     assert order["address"] == original
 
     assert database.approve_request(db_file, number) is False
+
+
+def test_status_report_counts_orders(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "delivered", "orders": 1},
+        {"status": "processing", "orders": 2},
+        {"status": "shipped", "orders": 2},
+    ]
+
+
+def test_restock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "Jazzmaster", 15)
+    assert database.find_product(db_file, "Jazzmaster")["stock"] == 15
+
+
+def test_restock_leaves_other_products_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "Jazzmaster", 15)
+    assert database.find_product(db_file, "Custom Shop Les Paul")["stock"] == 2
